@@ -1,0 +1,15 @@
+# AI model storage - never commit, too large and binary
+ollama_data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Environment variables - contains secrets
+.env
+
+# OS
+.DS_Store
+Thumbs.db
