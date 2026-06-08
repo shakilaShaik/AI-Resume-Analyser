@@ -19,11 +19,24 @@ services:
       dockerfile: Dockerfile
     container_name: fastapi
     ports:
-      - "${APP_PORT}:8000"
+      - "8000:8000"
     env_file:
       - .env
     depends_on:
       - ollama
+    networks:
+      - ai_network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - fastapi
     networks:
       - ai_network
     restart: unless-stopped

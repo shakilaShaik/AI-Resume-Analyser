@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Resume Analyser</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">&#129302;</span>
+        <span class="logo-text">AI Resume Analyser</span>
+      </div>
+      <span class="badge">Powered by Local LLM</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Upload Section -->
+    <section class="upload-section" id="uploadSection">
+      <h1>Analyse Your Resume with AI</h1>
+      <p class="subtitle">Upload your resume and get an instant ATS score, skills gap analysis, and career recommendations — all running locally on your machine.</p>
+
+      <div class="upload-box" id="uploadBox">
+        <div class="upload-icon">&#128196;</div>
+        <p class="upload-title">Drag & drop your resume here</p>
+        <p class="upload-sub">or</p>
+        <label class="upload-btn" for="fileInput">Browse File</label>
+        <input type="file" id="fileInput" accept=".pdf,.docx" hidden />
+        <p class="upload-hint">Supports PDF and DOCX &bull; Max 5 MB</p>
+      </div>
+
+      <div class="selected-file" id="selectedFile" style="display:none;">
+        <span class="file-icon">&#128196;</span>
+        <span id="selectedFileName"></span>
+        <button class="remove-btn" id="removeFile">&#10005;</button>
+      </div>
+
+      <button class="analyse-btn" id="analyseBtn" disabled>
+        Analyse Resume
+      </button>
+    </section>
+
+    <!-- Loading Section -->
+    <section class="loading-section" id="loadingSection" style="display:none;">
+      <div class="spinner"></div>
+      <h2 id="loadingText">Extracting resume text...</h2>
+      <p>Running analysis on local AI model. This may take 30-60 seconds.</p>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display:none;">
+
+      <div class="results-header">
+        <h2>Analysis Complete</h2>
+        <button class="new-btn" id="newAnalysis">Analyse Another Resume</button>
+      </div>
+
+      <!-- ATS Score + Level -->
+      <div class="top-cards">
+        <div class="card score-card">
+          <p class="card-label">ATS Score</p>
+          <div class="score-circle" id="scoreCircle">
+            <span id="scoreValue">0</span>
+          </div>
+          <p class="score-note" id="scoreNote"></p>
+        </div>
+        <div class="card level-card">
+          <p class="card-label">Experience Level</p>
+          <div class="level-badge" id="levelBadge">-</div>
+        </div>
+        <div class="card summary-card">
+          <p class="card-label">Professional Summary</p>
+          <p class="summary-text" id="summaryText">-</p>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="skills-row">
+        <div class="card">
+          <p class="card-label">&#9989; Skills Found</p>
+          <div class="tags" id="skillsFound"></div>
+        </div>
+        <div class="card">
+          <p class="card-label">&#9888;&#65039; Skills Missing</p>
+          <div class="tags missing" id="skillsMissing"></div>
+        </div>
+      </div>
+
+      <!-- Strengths + Improvements -->
+      <div class="list-row">
+        <div class="card">
+          <p class="card-label">&#128293; Strengths</p>
+          <ul class="result-list" id="strengthsList"></ul>
+        </div>
+        <div class="card">
+          <p class="card-label">&#128161; Improvements</p>
+          <ul class="result-list improvements" id="improvementsList"></ul>
+        </div>
+      </div>
+
+      <!-- Job Suggestions -->
+      <div class="card full-card">
+        <p class="card-label">&#128188; Suggested Job Roles</p>
+        <div class="job-tags" id="jobSuggestions"></div>
+      </div>
+
+      <!-- File Info -->
+      <div class="meta-info" id="metaInfo"></div>
+
+    </section>
+
+    <!-- Error Section -->
+    <div class="error-box" id="errorBox" style="display:none;">
+      <span class="error-icon">&#9888;&#65039;</span>
+      <span id="errorMessage"></span>
+      <button class="dismiss-btn" id="dismissError">Dismiss</button>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Running locally &bull; No data leaves your machine &bull; Powered by Ollama + FastAPI</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
